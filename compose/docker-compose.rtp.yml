@@ -88,7 +88,7 @@ services:
     command: ["/bin/bash", "-c", "/bootstrap/gen-keys.sh"]
 
   slingshot:
-    image: ghcr.io/xenit-eu/contentgrid-slingshot:SNAPSHOT@sha256:d45e91f61f713e31142de377a0cd700678bcca9a13db9f6eae198b1fece48464
+    image: ghcr.io/xenit-eu/contentgrid-slingshot:SNAPSHOT@sha256:d7b74b8cef603c1f4b842cf6db8ac573101e8d4be97831450d0480bef140d958
     environment:
       SPRING_CONFIG_IMPORT: file:/etc/slingshot/config/application.yml
       SPRING_RABBITMQ_HOST: rabbitmq
