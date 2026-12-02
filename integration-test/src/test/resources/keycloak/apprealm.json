@@ -3,7 +3,7 @@
   "realm": "cg-fff710df-7947-403a-8f45-a3fa97b9b4b2",
   "displayName": "John Watson Medical on ContentGrid",
   "notBefore": 0,
-  "defaultSignatureAlgorithm": "RS256",
+  "defaultSignatureAlgorithm": "PS256",
   "revokeRefreshToken": false,
   "refreshTokenMaxReuse": 0,
   "accessTokenLifespan": 300,
@@ -2042,8 +2042,31 @@
     ],
     "org.keycloak.keys.KeyProvider": [
       {
+        "id": "2820eb1c-bcb3-4f33-9f82-314947eba39c",
+        "name": "rsa-generated-ps256",
+        "providerId": "rsa-generated",
+        "subComponents": {},
+        "config": {
+          "keySize": [
+            "2048"
+          ],
+          "active": [
+            "true"
+          ],
+          "priority": [
+            "0"
+          ],
+          "enabled": [
+            "true"
+          ],
+          "algorithm": [
+            "PS256"
+          ]
+        }
+      },
+      {
         "id": "155e742c-3361-4443-bc34-8b4f4341495f",
-        "name": "rsa-generated",
+        "name": "rsa-generated-rs256",
         "providerId": "rsa-generated",
         "subComponents": {},
         "config": {
