@@ -1,6 +1,6 @@
 services:
   app-api:
-    image: ghcr.io/xenit-eu/contentgrid-appserver:SNAPSHOT@sha256:80029da562741e10632089116ef45131dbd43a25987f375620335f8d6a8601ab
+    image: ghcr.io/xenit-eu/contentgrid-appserver:SNAPSHOT@sha256:0a134e7b11b685230000302004fcdd5303e75b0c2b729782a0888f62d7b71879
     environment:
       SPRING_CONFIG_IMPORT: file:/etc/app/config/application.yml
       SPRING_DATASOURCE_URL: jdbc:postgresql://app-database/postgres
