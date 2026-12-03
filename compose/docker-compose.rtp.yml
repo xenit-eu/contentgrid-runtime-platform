@@ -16,7 +16,7 @@ services:
       start_period: 1m
 
   gateway:
-    image: ghcr.io/xenit-eu/contentgrid-gateway:SNAPSHOT@sha256:b7f0b3e75357b936d110d8a440998d1f5650170945180f8c645df77ba2861883
+    image: ghcr.io/xenit-eu/contentgrid-gateway:SNAPSHOT@sha256:8a28297b57011c03f4827961012f4ee2a7ce828f40d91cf6c55fe455091116a9
     ports:
       - "8080:8080"
     environment:
@@ -58,7 +58,7 @@ services:
       rabbitmq:
         condition: service_healthy
   tokenmonger:
-    image: ghcr.io/xenit-eu/contentgrid-tokenmonger:SNAPSHOT@sha256:1f964fe2374b990cea587bfb27e78f8871c05e61dbf1611fa5cd231f7895f626
+    image: ghcr.io/xenit-eu/contentgrid-tokenmonger:SNAPSHOT@sha256:3660f136d7c866a674d2bd0885cdd22fc4fe05a8a22c52b25d1fc96fcdf53a58
     ports:
       - "8081:8080"
     environment:
