@@ -6,7 +6,7 @@ ingressClassName: haproxy
 #  -----END CERTIFICATE-----
 
 gateway:
-  image: ghcr.io/xenit-eu/contentgrid-gateway:SNAPSHOT@sha256:b7f0b3e75357b936d110d8a440998d1f5650170945180f8c645df77ba2861883
+  image: ghcr.io/xenit-eu/contentgrid-gateway:SNAPSHOT@sha256:8a28297b57011c03f4827961012f4ee2a7ce828f40d91cf6c55fe455091116a9
   debug: false
   accessLogging: false
 #  maxInitialLineLength: 4096  # increase to allow longer URLs (e.g. many query parameters)
@@ -19,7 +19,7 @@ gateway:
     memory: 1Gi
     # No CPU limit: avoids CFS throttling spikes on latency-sensitive proxies.
 tokenmonger:
-  image: ghcr.io/xenit-eu/contentgrid-tokenmonger:SNAPSHOT@sha256:1f964fe2374b990cea587bfb27e78f8871c05e61dbf1611fa5cd231f7895f626
+  image: ghcr.io/xenit-eu/contentgrid-tokenmonger:SNAPSHOT@sha256:3660f136d7c866a674d2bd0885cdd22fc4fe05a8a22c52b25d1fc96fcdf53a58
   host: ~
   protocol: https
   debug: false
@@ -44,7 +44,7 @@ opa:
   resourceLimits:
     memory: 1Gi
 solon:
-  image: ghcr.io/xenit-eu/contentgrid-solon:SNAPSHOT@sha256:8af6146849916bf23445503df19853b84c1c0e7f71565f7eda890f447270dae7
+  image: ghcr.io/xenit-eu/contentgrid-solon:SNAPSHOT@sha256:6292f663fffc40d58fe2da740b55df59d2aced7775b45b17b85d98cc65f642af
   debug: false
   resourceRequests:
     cpu: 100m
