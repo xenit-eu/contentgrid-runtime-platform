@@ -58,7 +58,7 @@ services:
       rabbitmq:
         condition: service_healthy
   tokenmonger:
-    image: ghcr.io/xenit-eu/contentgrid-tokenmonger:SNAPSHOT@sha256:3660f136d7c866a674d2bd0885cdd22fc4fe05a8a22c52b25d1fc96fcdf53a58
+    image: ghcr.io/xenit-eu/contentgrid-tokenmonger:SNAPSHOT@sha256:61ca2d8bde49b26a4451e6b961920abd77ca78cc72a2cbfafaa467cf6675da8e
     ports:
       - "8081:8080"
     environment:
@@ -88,7 +88,7 @@ services:
     command: ["/bin/bash", "-c", "/bootstrap/gen-keys.sh"]
 
   slingshot:
-    image: ghcr.io/xenit-eu/contentgrid-slingshot:SNAPSHOT@sha256:d7b74b8cef603c1f4b842cf6db8ac573101e8d4be97831450d0480bef140d958
+    image: ghcr.io/xenit-eu/contentgrid-slingshot:SNAPSHOT@sha256:e6e4b5d071f48815474c10e44218c45dc8c08197e40ce73a2dc2148d5f68107b
     environment:
       SPRING_CONFIG_IMPORT: file:/etc/slingshot/config/application.yml
       SPRING_RABBITMQ_HOST: rabbitmq
