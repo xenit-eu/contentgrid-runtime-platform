@@ -6,7 +6,7 @@ ingressClassName: haproxy
 #  -----END CERTIFICATE-----
 
 gateway:
-  image: ghcr.io/xenit-eu/contentgrid-gateway:SNAPSHOT@sha256:eeb4e021702e5339460bd8329b3e77699dba86e14896ba3c44f563738cdae021
+  image: ghcr.io/xenit-eu/contentgrid-gateway:SNAPSHOT@sha256:4f52b77908989a6f1496b529e7e9569b3667152c5e739135a23d0cb219fb503d
   debug: false
   accessLogging: false
 #  maxInitialLineLength: 4096  # increase to allow longer URLs (e.g. many query parameters)
@@ -71,7 +71,7 @@ pathfinder:
   resourceLimits:
     memory: 768Mi
 liaison:
-  image: ghcr.io/xenit-eu/contentgrid-liaison:SNAPSHOT@sha256:1604be4227183ee475c8398dae93f335327740ec6053a719ac6b2e5ebf1de43d
+  image: ghcr.io/xenit-eu/contentgrid-liaison:SNAPSHOT@sha256:181dfde93d7216cfcb989912afb789eee9b0f333c90514374d4ccfcb01bf8775
   debug: false
   resourceRequests:
     cpu: 100m
