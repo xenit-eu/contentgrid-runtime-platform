@@ -140,9 +140,15 @@ data:
             extension-delegation:
               issuer: '${tokenmonger.host}/authentication/delegated'
               jwk-set-uri: '${tokenmonger.host}/authentication/delegated/jwks'
+              jws-algorithms:
+                - PS256
+                - RS256
             extension-system:
               issuer: '${tokenmonger.host}/authentication/system'
               jwk-set-uri: '${tokenmonger.host}/authentication/system/jwks'
+              jws-algorithms:
+                - PS256
+                - RS256
           endpoints:
             authentication:
               uri: http://tokenmonger:8080
