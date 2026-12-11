@@ -23,6 +23,16 @@ tokenmonger:
   host: ~
   protocol: https
   debug: false
+  # JWS algorithms supported by tokenmonger and accepted by the gateway for tokens issued by tokenmonger
+  # This does not configure the signing algorithm used by tokenmonger
+  delegated:
+    jwsAlgorithms:
+      - PS256
+      - RS256
+  system:
+    jwsAlgorithms:
+      - PS256
+      - RS256
   resourceRequests:
     cpu: 100m
     memory: 512Mi
