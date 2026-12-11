@@ -134,6 +134,10 @@ data:
           kubernetes:
             namespace: "${servicediscovery.namespace}"
       gateway:
+        oidc:
+          id-token:
+            jws-algorithms:
+              {{- toYaml $.Values.keycloak.apps.jwsAlgorithms | nindent 14 }}
         runtime-platform:
           enabled: true
           external-issuers:

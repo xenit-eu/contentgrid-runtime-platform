@@ -3,6 +3,10 @@ management:
   endpoints.web.exposure.include: '*'
 contentgrid:
   gateway:
+    oidc:
+      id-token:
+        jws-algorithms:
+          - PS256
     runtime-platform:
       enabled: true
       external-issuers:

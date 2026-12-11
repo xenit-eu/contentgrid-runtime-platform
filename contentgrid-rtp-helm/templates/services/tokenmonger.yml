@@ -122,6 +122,9 @@ data:
       tokenmonger:
         user-application-access:
           jwk-set-uri: http://gateway-jwks/actuator/jwks/authentication
+        extension-identity:
+          jws-algorithms:
+            {{- toYaml $.Values.keycloak.extensions.jwsAlgorithms | nindent 12 }}
         user-extension-access:
           issuer: '${tokenmonger.host}/authentication/external'
           active-signing-keys: file:/etc/tokenmonger/keys/jwt-external/active-*.pem
