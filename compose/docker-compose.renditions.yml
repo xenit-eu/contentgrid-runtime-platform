@@ -1,6 +1,6 @@
 services:
   renditions:
-    image: docker.xenit.eu/contentgrid/extensions/renditions/contentgrid-rendition-service:0.0.1-SNAPSHOT@sha256:0e282c77fa70e0ca4f49b9e2278633efcc131a63c4f89f95f1ec4dfc94b3f04a
+    image: docker.xenit.eu/contentgrid/extensions/renditions/contentgrid-rendition-service:1.1.2@sha256:9a34254921d9fb59e79b4f5dc00a933c137d8eb15312eb6d222195a645922ce1
     ports:
       - "8086:8080"
     environment:
@@ -13,12 +13,18 @@ services:
       SPRING_RABBITMQ_HOST: renditions-rabbitmq
       SPRING_RABBITMQ_USERNAME: user
       SPRING_RABBITMQ_PASSWORD: $RABBITMQ_PASSWORD
+
+      SPRING_DATASOURCE_URL: jdbc:postgresql://renditions-database/renditions
+      SPRING_DATASOURCE_USERNAME: renditions
+      SPRING_DATASOURCE_PASSWORD: $POSTGRES_PASSWORD
     volumes:
       - ./config/renditions:/etc/renditions/config:ro
     depends_on:
       renditions-rabbitmq-bootstrap:
         condition: service_completed_successfully
         restart: true
+      renditions-database:
+        condition: service_healthy
       keycloak:
         condition: service_healthy
       tokenmonger:
@@ -27,19 +33,27 @@ services:
         condition: service_started
 
   transformations:
-    image: docker.xenit.eu/contentgrid/extensions/renditions/contentgrid-transform-service:0.0.1-SNAPSHOT@sha256:9b89c92621684ef22815b66dfb33d3acc7d0e58e7abd3d0282279630f039ede8
+    image: docker.xenit.eu/contentgrid/extensions/renditions/contentgrid-transform-service:1.1.2@sha256:7b97bf9b402063b0c0bc1fcef362e4ae2452a72354f5ce241eeca4ac20ef389d
     environment:
       SPRING_CONFIG_IMPORT: file:/etc/transformations/config/application.yml
 
       SPRING_RABBITMQ_HOST: renditions-rabbitmq
       SPRING_RABBITMQ_USERNAME: user
       SPRING_RABBITMQ_PASSWORD: $RABBITMQ_PASSWORD
+
+      SPRING_DATASOURCE_URL: jdbc:postgresql://renditions-database/renditions
+      SPRING_DATASOURCE_USERNAME: renditions
+      SPRING_DATASOURCE_PASSWORD: $POSTGRES_PASSWORD
     volumes:
       - ./config/transformations:/etc/transformations/config:ro
     depends_on:
       renditions-rabbitmq-bootstrap:
         condition: service_completed_successfully
         restart: true
+      # The database schema is created by the renditions service (flyway);
+      # transformations only accesses it when processing requests sent by renditions
+      renditions-database:
+        condition: service_healthy
 
   transformaio:
     image: docker.io/alfresco/alfresco-transform-core-aio:latest@sha256:42cd7d08c0e916376dfbd226235f95d7abcf561e324aec7fa7c6d99ce4d80298
@@ -66,6 +80,17 @@ services:
     depends_on:
       renditions-rabbitmq:
         condition: service_healthy
+
+  renditions-database:
+    image: docker.io/library/postgres:18@sha256:4ef4dbc939d61acea57712655ddb4b4ab27419c913f94cca0cd57cb3ea3c2280
+    environment:
+      POSTGRES_USER: renditions
+      POSTGRES_PASSWORD: $POSTGRES_PASSWORD
+      POSTGRES_DB: renditions
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U renditions -d renditions"]
+      interval: 5s
+      start_period: 30s
 
   renditions-s3:
     image: docker.io/adobe/s3mock:5.2.3@sha256:ab01a6946750f451ca215a47e91030695b260e4003b8a5a6201d25029b8fca92
