@@ -3,6 +3,9 @@ management:
   endpoints.web.exposure.include: '*'
 contentgrid:
   tokenmonger:
+    extension-identity:
+      jws-algorithms:
+        - PS256
     user-extension-access:
       issuer: '${tokenmonger.host}/authentication/external'
       active-signing-keys: file:/etc/tokenmonger/keys/jwt-external/active-*.pem
@@ -11,7 +14,13 @@ contentgrid:
       issuer: '${tokenmonger.host}/authentication/delegated'
       active-signing-keys: file:/etc/tokenmonger/keys/jwt-delegated/active-*.pem
       retired-signing-keys: file:/etc/tokenmonger/keys/jwt-delegated/*.pem
+      jws-algorithms:
+        - PS256
+        - RS256
     extension-application-access:
       issuer: '${tokenmonger.host}/authentication/system'
       active-signing-keys: file:/etc/tokenmonger/keys/jwt-system/active-*.pem
       retired-signing-keys: file:/etc/tokenmonger/keys/jwt-system/*.pem
+      jws-algorithms:
+        - PS256
+        - RS256

@@ -134,15 +134,23 @@ data:
           kubernetes:
             namespace: "${servicediscovery.namespace}"
       gateway:
+        oidc:
+          id-token:
+            jws-algorithms:
+              {{- toYaml $.Values.keycloak.apps.jwsAlgorithms | nindent 14 }}
         runtime-platform:
           enabled: true
           external-issuers:
             extension-delegation:
               issuer: '${tokenmonger.host}/authentication/delegated'
               jwk-set-uri: '${tokenmonger.host}/authentication/delegated/jwks'
+              jws-algorithms:
+                {{- toYaml $.Values.tokenmonger.delegated.jwsAlgorithms | nindent 16 }}
             extension-system:
               issuer: '${tokenmonger.host}/authentication/system'
               jwk-set-uri: '${tokenmonger.host}/authentication/system/jwks'
+              jws-algorithms:
+                {{- toYaml $.Values.tokenmonger.system.jwsAlgorithms | nindent 16 }}
           endpoints:
             authentication:
               uri: http://tokenmonger:8080

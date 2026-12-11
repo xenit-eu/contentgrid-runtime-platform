@@ -23,6 +23,16 @@ tokenmonger:
   host: ~
   protocol: https
   debug: false
+  # JWS algorithms supported by tokenmonger and accepted by the gateway for tokens issued by tokenmonger
+  # This does not configure the signing algorithm used by tokenmonger
+  delegated:
+    jwsAlgorithms:
+      - PS256
+      - RS256
+  system:
+    jwsAlgorithms:
+      - PS256
+      - RS256
   resourceRequests:
     cpu: 100m
     memory: 512Mi
@@ -172,6 +182,16 @@ keycloak:
   db:
     secretKey: path:/rtp/keycloak-db-password
   extraRealms: {}
+  # JWS algorithms accepted for tokens issued by the extensions realm (validated by tokenmonger).
+  extensions:
+    jwsAlgorithms:
+      - PS256
+      - RS256
+  # JWS algorithms accepted for OIDC ID tokens issued by the application realms (validated by the gateway).
+  apps:
+    jwsAlgorithms:
+      - PS256
+      - RS256
   ingress:
     name: contentgrid-keycloak
     tls: true

@@ -122,6 +122,9 @@ data:
       tokenmonger:
         user-application-access:
           jwk-set-uri: http://gateway-jwks/actuator/jwks/authentication
+        extension-identity:
+          jws-algorithms:
+            {{- toYaml $.Values.keycloak.extensions.jwsAlgorithms | nindent 12 }}
         user-extension-access:
           issuer: '${tokenmonger.host}/authentication/external'
           active-signing-keys: file:/etc/tokenmonger/keys/jwt-external/active-*.pem
@@ -130,10 +133,14 @@ data:
           issuer: '${tokenmonger.host}/authentication/delegated'
           active-signing-keys: file:/etc/tokenmonger/keys/jwt-delegated/active-*.pem
           retired-signing-keys: file:/etc/tokenmonger/keys/jwt-delegated/*.pem
+          jws-algorithms:
+            {{- toYaml $.Values.tokenmonger.delegated.jwsAlgorithms | nindent 12 }}
         extension-application-access:
           issuer: '${tokenmonger.host}/authentication/system'
           active-signing-keys: file:/etc/tokenmonger/keys/jwt-system/active-*.pem
           retired-signing-keys: file:/etc/tokenmonger/keys/jwt-system/*.pem
+          jws-algorithms:
+            {{- toYaml $.Values.tokenmonger.system.jwsAlgorithms | nindent 12 }}
 ---
 apiVersion: v1
 kind: Service
