@@ -16,7 +16,7 @@ services:
       start_period: 1m
 
   gateway:
-    image: ghcr.io/xenit-eu/contentgrid-gateway:SNAPSHOT@sha256:a737463fcf90a2e6c149789e7799dd2f4464b91bae6a3dcd6cdc53ac2c4f9686
+    image: ghcr.io/xenit-eu/contentgrid-gateway:SNAPSHOT@sha256:d15060c36a1ab6eff7fe58ed393367685c7b444dc4e4f4e84ef43ff3ebd1dc87
     ports:
       - "8080:8080"
     environment:
@@ -88,7 +88,7 @@ services:
     command: ["/bin/bash", "-c", "/bootstrap/gen-keys.sh"]
 
   slingshot:
-    image: ghcr.io/xenit-eu/contentgrid-slingshot:SNAPSHOT@sha256:977eb7e00abd28aae9734f683c4c7d88711029094cf662c2ab1c52364a7a7bb1
+    image: ghcr.io/xenit-eu/contentgrid-slingshot:SNAPSHOT@sha256:8021878af266f3f0a256e78b7f5bdd1e277860462dfbb9ddfc272409e2eca9e8
     environment:
       SPRING_CONFIG_IMPORT: file:/etc/slingshot/config/application.yml
       SPRING_RABBITMQ_HOST: rabbitmq
