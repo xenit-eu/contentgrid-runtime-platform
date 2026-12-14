@@ -2048,13 +2048,13 @@
         "subComponents": {},
         "config": {
           "keySize": [
-            "2048"
+            "4096"
           ],
           "active": [
             "true"
           ],
           "priority": [
-            "0"
+            "100"
           ],
           "enabled": [
             "true"
