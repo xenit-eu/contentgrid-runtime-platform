@@ -47,3 +47,6 @@ liaison:
     uriTemplate: https://renditions.sandbox.contentgrid.cloud/renditions/get/pdf{?url}
   extract:
     baseUrl: https://extract.sandbox.contentgrid.cloud/extract/
+
+navigator:
+  image: ghcr.io/xenit-eu/contentgrid-navigator-horizon-navigator:main
