@@ -49,4 +49,4 @@ liaison:
     baseUrl: https://extract.sandbox.contentgrid.cloud/extract/
 
 navigator:
-  image: ghcr.io/xenit-eu/contentgrid-navigator-horizon-navigator:main
+  image: ghcr.io/xenit-eu/contentgrid-navigator-horizon-navigator:main@sha256:93d929c03e966e6db6e566acfbf4809113fd2c3768bb19d3ab6f04d1460eb080
