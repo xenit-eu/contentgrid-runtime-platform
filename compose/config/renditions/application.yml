@@ -17,6 +17,9 @@ s3:
   bucket: renditions
   endpoint: http://renditions-s3:9090/
   region: eu-west-1
+  # s3mock accepts any credentials, but the AWS SDK requires some to be configured
+  access-key: renditions
+  secret-key: renditions
 
 transform-service:
   url: http://transformations:8088/available-transformations

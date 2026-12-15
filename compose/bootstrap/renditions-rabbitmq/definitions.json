@@ -25,20 +25,6 @@
         },
         {
             "vhost": "/",
-            "name": "renditions-responses",
-            "pattern": "^renditions-responses$",
-            "apply-to": "queues",
-            "definition": {
-                "dead-letter-exchange": "renditions-dlx",
-                "delivery-limit": 3,
-                "max-length": 10000,
-                "message-ttl": 300000,
-                "overflow": "drop-head"
-            },
-            "priority": 0
-        },
-        {
-            "vhost": "/",
             "name": "rendition-request-retries",
             "pattern": "^rendition-request-retries$",
             "apply-to": "queues",
@@ -46,6 +32,17 @@
                 "dead-letter-exchange": "directExchange",
                 "dead-letter-routing-key": "renditionRequest",
                 "message-ttl": 15000
+            }
+        },
+        {
+            "vhost": "/",
+            "name": "rendition-dlq",
+            "pattern": "^rendition-dlq$",
+            "apply-to": "queues",
+            "definition": {
+                "delivery-limit": 5,
+                "max-length": 10000,
+                "overflow": "drop-head"
             }
         }
     ],
@@ -60,7 +57,7 @@
             }
         },
         {
-            "name": "rendition-responses",
+            "name": "rendition-request-retries",
             "vhost": "/",
             "durable": true,
             "auto_delete": false,
@@ -69,7 +66,7 @@
             }
         },
         {
-            "name": "rendition-request-retries",
+            "name": "rendition-dlq",
             "vhost": "/",
             "durable": true,
             "auto_delete": false,
@@ -110,17 +107,17 @@
         {
             "source": "directExchange",
             "vhost": "/",
-            "destination": "rendition-responses",
-            "destination_type": "queue",
-            "routing_key": "renditionResponse",
-            "arguments": {}
-        },
-        {
-            "source": "directExchange",
-            "vhost": "/",
             "destination": "rendition-request-retries",
             "destination_type": "queue",
             "routing_key": "renditionRequestRetry",
+            "arguments": {}
+        },
+        {
+            "source": "renditions-dlx",
+            "vhost": "/",
+            "destination": "rendition-dlq",
+            "destination_type": "queue",
+            "routing_key": "",
             "arguments": {}
         }
     ]
