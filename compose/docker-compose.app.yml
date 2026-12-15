@@ -1,6 +1,6 @@
 services:
   app-api:
-    image: ghcr.io/xenit-eu/contentgrid-appserver:SNAPSHOT@sha256:3e66ced16f71edc1b80f1603a45b1f13833d47f4f3a55f1f6fdaaedaaacd043a
+    image: ghcr.io/xenit-eu/contentgrid-appserver:SNAPSHOT@sha256:e26d1713d8cf36993332c010e066a5d31fc42735bb6ee49f4562db79041b7f95
     environment:
       SPRING_CONFIG_IMPORT: file:/etc/app/config/application.yml
       SPRING_DATASOURCE_URL: jdbc:postgresql://app-database/postgres
@@ -45,7 +45,7 @@ services:
       POSTGRES_PASSWORD: $POSTGRES_PASSWORD
 
   navigator:
-    image: ghcr.io/xenit-eu/contentgrid-navigator-horizon-navigator:main@sha256:bab8af55f5204c0469ae6aa3f84a6e5dd2264d3fb60696664275e5bf85362ca2
+    image: ghcr.io/xenit-eu/contentgrid-navigator-horizon-navigator:main@sha256:857d7612ff807a670a6a1bfb94491e09d26a02249802422ec5d5491e44112dd7
     ports:
       - "8085:8080"
     environment:

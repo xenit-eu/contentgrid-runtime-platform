@@ -6,7 +6,7 @@ ingressClassName: haproxy
 #  -----END CERTIFICATE-----
 
 gateway:
-  image: ghcr.io/xenit-eu/contentgrid-gateway:SNAPSHOT@sha256:d15060c36a1ab6eff7fe58ed393367685c7b444dc4e4f4e84ef43ff3ebd1dc87
+  image: ghcr.io/xenit-eu/contentgrid-gateway:SNAPSHOT@sha256:5e30a96a7b74cbd2da76b6473d3689710d526fe2d119925fa3310c1792f51a08
   debug: false
   accessLogging: false
 #  maxInitialLineLength: 4096  # increase to allow longer URLs (e.g. many query parameters)
@@ -19,7 +19,7 @@ gateway:
     memory: 1Gi
     # No CPU limit: avoids CFS throttling spikes on latency-sensitive proxies.
 tokenmonger:
-  image: ghcr.io/xenit-eu/contentgrid-tokenmonger:SNAPSHOT@sha256:057f085c0a4bb84408caafd2144aa73baaaa7f316e3771d110ba1c24b375b4cc
+  image: ghcr.io/xenit-eu/contentgrid-tokenmonger:SNAPSHOT@sha256:af6c7d35657c7d567978b03698ebd187ea19b27c939e6a5a5472ef7a1a6ca751
   host: ~
   protocol: https
   debug: false
@@ -81,7 +81,7 @@ pathfinder:
   resourceLimits:
     memory: 768Mi
 liaison:
-  image: ghcr.io/xenit-eu/contentgrid-liaison:SNAPSHOT@sha256:439c9c75a066626f698db980782f3315257898c6044ce07217c29280f69e22ef
+  image: ghcr.io/xenit-eu/contentgrid-liaison:SNAPSHOT@sha256:6527e543239a1d1c190b9d261d116cd3cbef8caec747890a5c219fb51bccf456
   debug: false
   resourceRequests:
     cpu: 100m
@@ -105,7 +105,7 @@ surveyor:
     resourceLimits:
       memory: 256Mi
   pegman:
-    image: ghcr.io/xenit-eu/contentgrid-surveyor-pegman:SNAPSHOT@sha256:628cbba2b057af24027abba2f43c22f6322d9227933b7b2ce516b2d511078c3c
+    image: ghcr.io/xenit-eu/contentgrid-surveyor-pegman:SNAPSHOT@sha256:d1d1d13717a6e564be7e2bb33d0d41ce704ad73b784bb305cf123921e88424d8
     host: ~
     debug: false
     resourceRequests:
@@ -141,7 +141,7 @@ surveyor:
 #      region: fr-par
 #      token:
   postgresExporter:
-    image: ghcr.io/xenit-eu/contentgrid-surveyor-exporter-postgres:SNAPSHOT@sha256:13f6de90549fd81dc81769462de3f93b13cad79e1d0e9df6ac50ae971e375acb
+    image: ghcr.io/xenit-eu/contentgrid-surveyor-exporter-postgres:SNAPSHOT@sha256:c95ce58c482d9decc356948a8b64f34ed3dea9058eef9561e526d6344db8f2df
     debug: false
     resourceRequests:
       cpu: 100m
@@ -149,7 +149,7 @@ surveyor:
     resourceLimits:
       memory: 768Mi
   cgappApiExporter:
-    image: ghcr.io/xenit-eu/contentgrid-surveyor-exporter-cgapp-api:SNAPSHOT@sha256:642135c6a28c57db1f2e2e5fc7fc55797d9174b89404e5300f10a04db72ada0d
+    image: ghcr.io/xenit-eu/contentgrid-surveyor-exporter-cgapp-api:SNAPSHOT@sha256:d49775d94b1300814a9aa56f5b4df32701155c7b8e269253b93111f968f7be7c
     debug: false
     resourceRequests:
       cpu: 100m
