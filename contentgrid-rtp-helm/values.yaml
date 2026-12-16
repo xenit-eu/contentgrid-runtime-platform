@@ -81,7 +81,7 @@ pathfinder:
   resourceLimits:
     memory: 768Mi
 liaison:
-  image: ghcr.io/xenit-eu/contentgrid-liaison:SNAPSHOT@sha256:68d3b5409749de004c599e326c2348869a100b47af2b9ab264ef08c1d6f9c39f
+  image: ghcr.io/xenit-eu/contentgrid-liaison:SNAPSHOT@sha256:4fb4d72e39e3422ddbe8a9f2581683a7ad0a99f2ce3cda8aa3e9baec650a86ee
   debug: false
   resourceRequests:
     cpu: 100m
