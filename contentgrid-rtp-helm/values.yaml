@@ -89,7 +89,7 @@ liaison:
   resourceLimits:
     memory: 1Gi
 navigator:
-  image: ghcr.io/xenit-eu/contentgrid-navigator-horizon-navigator:main@sha256:93d929c03e966e6db6e566acfbf4809113fd2c3768bb19d3ab6f04d1460eb080
+  image: ghcr.io/xenit-eu/contentgrid-navigator-horizon-navigator:main@sha256:9ae1eae5099f3e4b53c2607324d54a430e47b714973694987ccae2d9f20a5cae
   resourceRequests:
     cpu: 25m
     memory: 16Mi
