@@ -58,7 +58,7 @@ services:
       rabbitmq:
         condition: service_healthy
   tokenmonger:
-    image: ghcr.io/xenit-eu/contentgrid-tokenmonger:SNAPSHOT@sha256:af6c7d35657c7d567978b03698ebd187ea19b27c939e6a5a5472ef7a1a6ca751
+    image: ghcr.io/xenit-eu/contentgrid-tokenmonger:SNAPSHOT@sha256:f032db322707eee465f38a4118e6093a0431793ed2b7737bf41dd6a5704fdee8
     ports:
       - "8081:8080"
     environment:
