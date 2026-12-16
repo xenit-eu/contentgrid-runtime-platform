@@ -19,7 +19,7 @@ gateway:
     memory: 1Gi
     # No CPU limit: avoids CFS throttling spikes on latency-sensitive proxies.
 tokenmonger:
-  image: ghcr.io/xenit-eu/contentgrid-tokenmonger:SNAPSHOT@sha256:af6c7d35657c7d567978b03698ebd187ea19b27c939e6a5a5472ef7a1a6ca751
+  image: ghcr.io/xenit-eu/contentgrid-tokenmonger:SNAPSHOT@sha256:f032db322707eee465f38a4118e6093a0431793ed2b7737bf41dd6a5704fdee8
   host: ~
   protocol: https
   debug: false
@@ -81,7 +81,7 @@ pathfinder:
   resourceLimits:
     memory: 768Mi
 liaison:
-  image: ghcr.io/xenit-eu/contentgrid-liaison:SNAPSHOT@sha256:6527e543239a1d1c190b9d261d116cd3cbef8caec747890a5c219fb51bccf456
+  image: ghcr.io/xenit-eu/contentgrid-liaison:SNAPSHOT@sha256:68d3b5409749de004c599e326c2348869a100b47af2b9ab264ef08c1d6f9c39f
   debug: false
   resourceRequests:
     cpu: 100m
@@ -105,7 +105,7 @@ surveyor:
     resourceLimits:
       memory: 256Mi
   pegman:
-    image: ghcr.io/xenit-eu/contentgrid-surveyor-pegman:SNAPSHOT@sha256:d1d1d13717a6e564be7e2bb33d0d41ce704ad73b784bb305cf123921e88424d8
+    image: ghcr.io/xenit-eu/contentgrid-surveyor-pegman:SNAPSHOT@sha256:e2342bbb5cf700af0de0b42e431b58e4c8f16b97a662b14fd9274c02cf5d3e94
     host: ~
     debug: false
     resourceRequests:
@@ -141,7 +141,7 @@ surveyor:
 #      region: fr-par
 #      token:
   postgresExporter:
-    image: ghcr.io/xenit-eu/contentgrid-surveyor-exporter-postgres:SNAPSHOT@sha256:c95ce58c482d9decc356948a8b64f34ed3dea9058eef9561e526d6344db8f2df
+    image: ghcr.io/xenit-eu/contentgrid-surveyor-exporter-postgres:SNAPSHOT@sha256:f367c4aa4569c06fea2936065e08b8e7f01b07753b3a6aed88703301acf20b95
     debug: false
     resourceRequests:
       cpu: 100m
@@ -149,7 +149,7 @@ surveyor:
     resourceLimits:
       memory: 768Mi
   cgappApiExporter:
-    image: ghcr.io/xenit-eu/contentgrid-surveyor-exporter-cgapp-api:SNAPSHOT@sha256:d49775d94b1300814a9aa56f5b4df32701155c7b8e269253b93111f968f7be7c
+    image: ghcr.io/xenit-eu/contentgrid-surveyor-exporter-cgapp-api:SNAPSHOT@sha256:d24b41d15977cf92a399426fd49e57f738544a426333e26a1c865a8f6eae3eff
     debug: false
     resourceRequests:
       cpu: 100m
