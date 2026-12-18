@@ -41,6 +41,11 @@ certificates:
 
 tokenmonger:
   host: extensions.sandbox.contentgrid.cloud
+  # user-extension-access (external) stays on RS256: not all extensions accept PS256 yet
+  delegated:
+    signingAlgorithm: PS256
+  system:
+    signingAlgorithm: PS256
 
 liaison:
   renditions:
