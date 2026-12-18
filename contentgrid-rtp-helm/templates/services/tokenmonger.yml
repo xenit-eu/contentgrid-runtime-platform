@@ -43,7 +43,7 @@ spec:
             - name: SERVICE_BINDING_ROOT
               value: /bindings
             {{- end }}
-            - name: 'CONTENTGRID_TOKENMONGER_EXTENSION_IDENTITY_ISSUER'
+            - name: 'CONTENTGRID_TOKENMONGER_EXTENSIONIDENTITY_ISSUER'
               value: '{{ .Values.keycloak.protocol }}://{{ .Values.keycloak.host }}/realms/extensions'
             - name: 'CONTENTGRID_CONFIGURATION_DISCOVERY_KUBERNETES_NAMESPACE'
               value: '{{ .Values.userapps.namespace }}'
