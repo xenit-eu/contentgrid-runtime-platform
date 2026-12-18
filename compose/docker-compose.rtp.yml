@@ -65,7 +65,7 @@ services:
       SPRING_CONFIG_IMPORT: file:/etc/tokenmonger/config/application.yml
       TOKENMONGER_HOST: "http://${DOCKER_HOST_IP:-172.17.0.1}:8081"
       CONTENTGRID_TOKENMONGER_USERAPPLICATIONACCESS_JWKSETURI: "http://gateway:8081/actuator/jwks/authentication"
-      CONTENTGRID_TOKENMONGER_EXTENSION_IDENTITY_ISSUER: http://${DOCKER_HOST_IP:-172.17.0.1}:8082/realms/extensions
+      CONTENTGRID_TOKENMONGER_EXTENSIONIDENTITY_ISSUER: http://${DOCKER_HOST_IP:-172.17.0.1}:8082/realms/extensions
     volumes:
       - ./config/tokenmonger:/etc/tokenmonger/config:ro
       - tokenmonger_keys:/etc/tokenmonger/keys:ro
