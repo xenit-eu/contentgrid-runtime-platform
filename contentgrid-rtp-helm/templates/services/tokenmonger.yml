@@ -129,6 +129,8 @@ data:
           issuer: '${tokenmonger.host}/authentication/external'
           active-signing-keys: file:/etc/tokenmonger/keys/jwt-external/active-*.pem
           retired-signing-keys: file:/etc/tokenmonger/keys/jwt-external/*.pem
+          jws-algorithms:
+            {{- toYaml $.Values.tokenmonger.external.jwsAlgorithms | nindent 12 }}
         extension-delegated-application-access:
           issuer: '${tokenmonger.host}/authentication/delegated'
           active-signing-keys: file:/etc/tokenmonger/keys/jwt-delegated/active-*.pem
