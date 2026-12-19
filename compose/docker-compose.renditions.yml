@@ -1,6 +1,6 @@
 services:
   renditions:
-    image: docker.xenit.eu/contentgrid/extensions/renditions/contentgrid-rendition-service:1.1.2@sha256:c46672b69fb2ac39dcca6bc660130d01d372afe2e7e2ddcb2cc927774d4f3b69
+    image: docker.xenit.eu/contentgrid/extensions/renditions/contentgrid-rendition-service:1.1.2@sha256:509fbc7067cb607b08ddf29b607287a3e2598bb1ece32890729df513280af589
     ports:
       - "8086:8080"
     environment:
@@ -33,7 +33,7 @@ services:
         condition: service_started
 
   transformations:
-    image: docker.xenit.eu/contentgrid/extensions/renditions/contentgrid-transform-service:1.1.2@sha256:3f9652f14b7436a6a78060ea8ce2a22e95f0c95371313eb17379e546f8df4457
+    image: docker.xenit.eu/contentgrid/extensions/renditions/contentgrid-transform-service:1.1.2@sha256:fc6a72bc295250db7f553040c121a5bab977a3532598ed8c52ad81752583a48b
     environment:
       SPRING_CONFIG_IMPORT: file:/etc/transformations/config/application.yml
 
