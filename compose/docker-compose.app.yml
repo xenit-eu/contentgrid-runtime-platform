@@ -45,7 +45,7 @@ services:
       POSTGRES_PASSWORD: $POSTGRES_PASSWORD
 
   navigator:
-    image: ghcr.io/xenit-eu/contentgrid-navigator-horizon-navigator:main@sha256:036b6f35e01fa4512e37c106380fcd12b78395ea36c0a66c4486af66470f2e32
+    image: ghcr.io/xenit-eu/contentgrid-navigator-horizon-navigator:main@sha256:9635657e33fb2dd29da149ed4acc629a61521a5522486c5374108f99c523dee6
     ports:
       - "8085:8080"
     environment:
