@@ -61,7 +61,7 @@ opa:
   resourceLimits:
     memory: 1Gi
 solon:
-  image: ghcr.io/xenit-eu/contentgrid-solon:SNAPSHOT@sha256:632b14cce027ad7c4140eec3b6ffec2431c1f910cc5443dfcf3b5637fb187c4b
+  image: ghcr.io/xenit-eu/contentgrid-solon:SNAPSHOT@sha256:cecca1b30973fc0e22ee3a020b5d7bfb00963ef16ab94ea83bd6b5e0d43597b8
   debug: false
   resourceRequests:
     cpu: 100m
@@ -88,7 +88,7 @@ pathfinder:
   resourceLimits:
     memory: 768Mi
 liaison:
-  image: ghcr.io/xenit-eu/contentgrid-liaison:SNAPSHOT@sha256:4fb4d72e39e3422ddbe8a9f2581683a7ad0a99f2ce3cda8aa3e9baec650a86ee
+  image: ghcr.io/xenit-eu/contentgrid-liaison:SNAPSHOT@sha256:119c5f56dc1b3881b4dcedb4fd19169aec6747210febf1b7c00ec1ac0499f01c
   debug: false
   resourceRequests:
     cpu: 100m
@@ -112,7 +112,7 @@ surveyor:
     resourceLimits:
       memory: 256Mi
   pegman:
-    image: ghcr.io/xenit-eu/contentgrid-surveyor-pegman:SNAPSHOT@sha256:e2342bbb5cf700af0de0b42e431b58e4c8f16b97a662b14fd9274c02cf5d3e94
+    image: ghcr.io/xenit-eu/contentgrid-surveyor-pegman:SNAPSHOT@sha256:8de717facd7fd3b0f798d2b0afecded40607f9632f274a47f181949e64632c6e
     host: ~
     debug: false
     resourceRequests:
@@ -148,7 +148,7 @@ surveyor:
 #      region: fr-par
 #      token:
   postgresExporter:
-    image: ghcr.io/xenit-eu/contentgrid-surveyor-exporter-postgres:SNAPSHOT@sha256:f367c4aa4569c06fea2936065e08b8e7f01b07753b3a6aed88703301acf20b95
+    image: ghcr.io/xenit-eu/contentgrid-surveyor-exporter-postgres:SNAPSHOT@sha256:c16e2ce1bf3b1a18e8eda2d261bb73459f949b540658397d68de348714aeb307
     debug: false
     resourceRequests:
       cpu: 100m
@@ -156,7 +156,7 @@ surveyor:
     resourceLimits:
       memory: 768Mi
   cgappApiExporter:
-    image: ghcr.io/xenit-eu/contentgrid-surveyor-exporter-cgapp-api:SNAPSHOT@sha256:d24b41d15977cf92a399426fd49e57f738544a426333e26a1c865a8f6eae3eff
+    image: ghcr.io/xenit-eu/contentgrid-surveyor-exporter-cgapp-api:SNAPSHOT@sha256:238b37a9f418f3bacc24c3d5d9be10d888db0fc1e723f9f4562647518ab1a139
     debug: false
     resourceRequests:
       cpu: 100m
