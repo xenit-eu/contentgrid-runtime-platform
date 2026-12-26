@@ -71,7 +71,7 @@ services:
 
   # Set up normal/dead letter exchange, request/response queues, bindings
   renditions-rabbitmq-bootstrap:
-    image: ghcr.io/xenit-eu/kubectl@sha256:93f60d44fbb256b8438aafd4a428c50f671808841de091f984cd3addec477490
+    image: ghcr.io/xenit-eu/kubectl@sha256:6c392c7688adc1addd5bd97cd3ee28702f67ee1941ab9159864a1065268bcfde
     command: ["bash", "-c", "/tmp/rabbitmq/setup.sh"]
     environment:
       RABBITMQ_PASSWORD: $RABBITMQ_PASSWORD
