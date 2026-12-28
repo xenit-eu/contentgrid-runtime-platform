@@ -61,7 +61,7 @@ opa:
   resourceLimits:
     memory: 1Gi
 solon:
-  image: ghcr.io/xenit-eu/contentgrid-solon:SNAPSHOT@sha256:cecca1b30973fc0e22ee3a020b5d7bfb00963ef16ab94ea83bd6b5e0d43597b8
+  image: ghcr.io/xenit-eu/contentgrid-solon:SNAPSHOT@sha256:a051899d34f782965c52ddd853949bd06af44c859b4c11c6e6c9514cf9069078
   debug: false
   resourceRequests:
     cpu: 100m
@@ -112,7 +112,7 @@ surveyor:
     resourceLimits:
       memory: 256Mi
   pegman:
-    image: ghcr.io/xenit-eu/contentgrid-surveyor-pegman:SNAPSHOT@sha256:042d02a70e7102be4d5fc09a393fd244a8de625963e7292d8317e36f6e7370ff
+    image: ghcr.io/xenit-eu/contentgrid-surveyor-pegman:SNAPSHOT@sha256:94b48d24a3bffca26b0ba58884bd436e1e56b37458875a52f0849b39d5548be0
     host: ~
     debug: false
     resourceRequests:
@@ -148,7 +148,7 @@ surveyor:
 #      region: fr-par
 #      token:
   postgresExporter:
-    image: ghcr.io/xenit-eu/contentgrid-surveyor-exporter-postgres:SNAPSHOT@sha256:7e6c180d3295a88805459bdc8f2f5e9eff8f0f66741a15207d935d90ad019117
+    image: ghcr.io/xenit-eu/contentgrid-surveyor-exporter-postgres:SNAPSHOT@sha256:97fa8c5abd37f0b6a8b5ed5e985b518c3e7a823687968e0e808aea2edb6ba702
     debug: false
     resourceRequests:
       cpu: 100m
@@ -156,7 +156,7 @@ surveyor:
     resourceLimits:
       memory: 768Mi
   cgappApiExporter:
-    image: ghcr.io/xenit-eu/contentgrid-surveyor-exporter-cgapp-api:SNAPSHOT@sha256:9156e90933781510e86fc6683874eeef2b260a9d6329d3a9ef8726229dbfe03d
+    image: ghcr.io/xenit-eu/contentgrid-surveyor-exporter-cgapp-api:SNAPSHOT@sha256:a5062de1de9b98d8ba65dc83953f89d087c82c12da0c5d6c455f2134a9658745
     debug: false
     resourceRequests:
       cpu: 100m
