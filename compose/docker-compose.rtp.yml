@@ -16,7 +16,7 @@ services:
       start_period: 1m
 
   gateway:
-    image: ghcr.io/xenit-eu/contentgrid-gateway:SNAPSHOT@sha256:969765ced59541efe9182b0dff0805df423d12547028a18fe16cad6e586991b9
+    image: ghcr.io/xenit-eu/contentgrid-gateway:SNAPSHOT@sha256:336e1f23d65e15be072a3c8fa3fe1922332675975e627bcd7d17bfe2eace089b
     ports:
       - "8080:8080"
     environment:

@@ -6,7 +6,7 @@ ingressClassName: haproxy
 #  -----END CERTIFICATE-----
 
 gateway:
-  image: ghcr.io/xenit-eu/contentgrid-gateway:SNAPSHOT@sha256:969765ced59541efe9182b0dff0805df423d12547028a18fe16cad6e586991b9
+  image: ghcr.io/xenit-eu/contentgrid-gateway:SNAPSHOT@sha256:336e1f23d65e15be072a3c8fa3fe1922332675975e627bcd7d17bfe2eace089b
   debug: false
   accessLogging: false
 #  maxInitialLineLength: 4096  # increase to allow longer URLs (e.g. many query parameters)
