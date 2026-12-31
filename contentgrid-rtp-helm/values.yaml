@@ -19,7 +19,7 @@ gateway:
     memory: 1Gi
     # No CPU limit: avoids CFS throttling spikes on latency-sensitive proxies.
 tokenmonger:
-  image: ghcr.io/xenit-eu/contentgrid-tokenmonger:SNAPSHOT@sha256:aca10acaa0edccf5318f7eb6a7a8979baa142c7dfcebef3a2ae645e671dad62a
+  image: ghcr.io/xenit-eu/contentgrid-tokenmonger:SNAPSHOT@sha256:649c79cc3c70376fee034399f0f82d7e2032480d435189b2572c0634865efde7
   host: ~
   protocol: https
   debug: false
